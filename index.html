@@ -1,0 +1,816 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Madhuri &amp; Sachin — Royal Wedding Invitation</title>
+  <meta name="description" content="Shri Ganeshaya Namah — You are cordially invited to the wedding celebrations of Madhuri &amp; Sachin on Saturday, 19 December 2026 (Goraj Muhurat) at S.L. Lawns, Badlapur East, Thane.">
+  <meta name="theme-color" content="#721022">
+
+  <!-- Open Graph / WhatsApp Preview -->
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Madhuri &amp; Sachin — Together Begins Forever">
+  <meta property="og:description" content="18 &amp; 19 December 2026 • Goraj Muhurat • Badlapur East, Thane">
+  <meta property="og:image" content="assets/art/cover-envelope.jpg">
+
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+  <link rel="apple-touch-icon" href="assets/favicon.svg">
+
+  <!-- Luxury Agency Editorial Typography -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400..700;1,6..96,400..600&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&family=Great+Vibes&family=Jost:wght@300;400;500;600&family=Poppins:wght@300;400;500;600&family=Quicksand:wght@500;600;700&display=swap" rel="stylesheet">
+
+  <!-- Leaflet Interactive Map Styles -->
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body class="is-locked">
+
+  <!-- Reusable SVG Symbols (Scalloped Wave Divider, Ganesha, Lantern, Blush Florals, Diamond Frame) -->
+  <svg class="svg-defs" aria-hidden="true" width="0" height="0" focusable="false">
+    <defs>
+      <linearGradient id="gold-foil" x1="0%" y1="0%" x2="100%" y2="100%">
+        <stop offset="0%" stop-color="#f7e7b4"/>
+        <stop offset="35%" stop-color="#cfa04c"/>
+        <stop offset="68%" stop-color="#f4e2ac"/>
+        <stop offset="100%" stop-color="#9e6d22"/>
+      </linearGradient>
+      <linearGradient id="maroon-royal" x1="0%" y1="0%" x2="0%" y2="100%">
+        <stop offset="0%" stop-color="#8c1d3a"/>
+        <stop offset="100%" stop-color="#580b19"/>
+      </linearGradient>
+      <radialGradient id="lantern-glow" cx="50%" cy="55%" r="50%">
+        <stop offset="0%" stop-color="#fff8d6" stop-opacity="0.95"/>
+        <stop offset="50%" stop-color="#ffcf70" stop-opacity="0.55"/>
+        <stop offset="100%" stop-color="#e59a38" stop-opacity="0"/>
+      </radialGradient>
+
+      <!-- Ornate Ganesha Emblem (adapts via currentColor + gold accents) -->
+      <g id="sym-ganesha">
+        <circle cx="60" cy="60" r="54" fill="none" stroke="currentColor" stroke-width="1.2" opacity="0.28"/>
+        <circle cx="60" cy="60" r="49" fill="none" stroke="currentColor" stroke-width="0.9" stroke-dasharray="3 3" opacity="0.4"/>
+        <!-- Crown / Mukut -->
+        <path d="M47 37 C50 26, 70 26, 73 37 Z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>
+        <path d="M53 26 C55 18, 65 18, 67 26" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+        <circle cx="60" cy="17" r="2.2" fill="currentColor"/>
+        <!-- Tilak -->
+        <path d="M60 33 L60 41 M57 36.5 Q60 39 63 36.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+        <!-- Ears -->
+        <path d="M44 41 C31 38, 28 53, 35 61 C40 65, 44 61, 45 56" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+        <path d="M76 41 C89 38, 92 53, 85 61 C80 65, 76 61, 75 56" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+        <!-- Head & Trunk -->
+        <path d="M45 43 C45 36, 75 36, 75 43 C76 53, 72 60, 66 64 C63 66, 61 72, 65 76 C68 79, 73 77, 73 73" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/>
+        <!-- Eyes -->
+        <path d="M51 47 Q54 45.5 56.5 47" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+        <path d="M63.5 47 Q66 45.5 69 47" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+        <!-- Belly & Arms -->
+        <path d="M46 66 C41 72, 42 86, 60 88 C78 86, 79 72, 74 66" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+        <path d="M45 64 C35 67, 34 77, 42 80" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/>
+        <path d="M75 64 C85 67, 86 77, 78 80" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/>
+        <!-- Lotus Base -->
+        <path d="M35 92 Q47 86 60 93 Q73 86 85 92 Q74 99 60 98 Q46 99 35 92 Z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+      </g>
+
+      <!-- Hanging Brass Temple Lantern -->
+      <g id="sym-lantern">
+        <line x1="46" y1="0" x2="46" y2="56" stroke="#8a5f1c" stroke-width="2" stroke-dasharray="4 2"/>
+        <circle cx="46" cy="60" r="4" fill="none" stroke="#c9a05a" stroke-width="2"/>
+        <ellipse cx="46" cy="136" rx="34" ry="44" fill="url(#lantern-glow)"/>
+        <path d="M30 74 Q46 61 62 74 L68 84 L24 84 Z" fill="url(#gold-foil)" stroke="#7c5216" stroke-width="1.2"/>
+        <rect x="27" y="84" width="38" height="72" rx="4" fill="#fff6de" fill-opacity="0.72" stroke="#9e6d22" stroke-width="1.6"/>
+        <path d="M31 86 L31 154 M46 86 L46 154 M61 86 L61 154" stroke="#b38231" stroke-width="1.1"/>
+        <path d="M34 114 Q46 95 58 114 L58 154 L34 154 Z" fill="#ffd98a" fill-opacity="0.45" stroke="#c9a05a" stroke-width="1"/>
+        <!-- Flame -->
+        <path d="M46 108 C51 117, 50 129, 46 131 C42 129, 41 117, 46 108 Z" fill="#ffb838"/>
+        <path d="M46 114 C48.5 119, 48 126, 46 128 C44 126, 43.5 119, 46 114 Z" fill="#fff8dd"/>
+        <path d="M23 156 L69 156 L58 168 L34 168 Z" fill="url(#gold-foil)" stroke="#7c5216" stroke-width="1.2"/>
+        <path d="M46 168 L46 196 M40 172 L37 190 M52 172 L55 190" stroke="#c9a05a" stroke-width="1.5" stroke-linecap="round"/>
+        <circle cx="46" cy="198" r="2.8" fill="#c9a05a"/>
+      </g>
+
+      <!-- Delicate Blush Peony & Foliage Corner Bouquet -->
+      <g id="sym-blush-floral">
+        <!-- Sage Leaves -->
+        <path d="M8 14 C36 22, 62 12, 88 2 C74 28, 44 42, 8 28 Z" fill="#9fb296" opacity="0.78"/>
+        <path d="M4 34 C28 52, 54 68, 72 96 C44 82, 22 66, 2 44 Z" fill="#89a080" opacity="0.72"/>
+        <path d="M58 6 C88 22, 128 18, 166 8 C138 36, 94 38, 62 24 Z" fill="#a8bba0" opacity="0.74"/>
+        <path d="M12 68 C22 104, 16 140, 4 174 C34 146, 42 102, 28 70 Z" fill="#90a587" opacity="0.75"/>
+        <!-- Main Soft Pink Peony -->
+        <g transform="translate(54,48)">
+          <circle cx="0" cy="0" r="32" fill="#f3c5cc"/>
+          <path d="M-26,-8 C-30,-28 0,-34 12,-20 C28,-22 36,2 22,16 C28,30 0,36 -14,22 C-32,22 -36,0 -26,-8 Z" fill="#f7d6dc"/>
+          <path d="M-18,-6 C-20,-20 2,-24 10,-12 C20,-14 24,2 14,12 C18,22 -2,26 -10,14 C-22,14 -24,0 -18,-6 Z" fill="#e59aa7"/>
+          <path d="M-10,-4 C-12,-14 2,-16 8,-8 C14,-8 16,2 8,10 C10,16 -2,18 -8,10 C-14,10 -16,0 -10,-4 Z" fill="#d47688"/>
+          <circle cx="0" cy="1" r="5" fill="#f0c472"/>
+        </g>
+        <!-- Secondary Ivory-Rose Bloom -->
+        <g transform="translate(114,26)">
+          <circle cx="0" cy="0" r="20" fill="#f9e2dc"/>
+          <path d="M-15,-4 C-16,-16 4,-18 12,-8 C18,-6 18,8 8,12 C2,18 -14,14 -15,-4 Z" fill="#f1bcc4"/>
+          <circle cx="0" cy="0" r="4.5" fill="#e2b45e"/>
+        </g>
+        <!-- Side Rosebud -->
+        <g transform="translate(26,112)">
+          <circle cx="0" cy="0" r="18" fill="#f6ced5"/>
+          <path d="M-12,-2 C-12,-14 4,-14 10,-6 C14,2 8,14 -4,12 C-12,10 -14,4 -12,-2 Z" fill="#e392a2"/>
+          <circle cx="-1" cy="0" r="3.5" fill="#e2b45e"/>
+        </g>
+        <!-- Jasmine accents & Gold berries -->
+        <circle cx="96" cy="58" r="4" fill="#fffdf8" stroke="#d9b46e" stroke-width="0.8"/>
+        <circle cx="144" cy="24" r="3.2" fill="#d4a64a"/>
+        <circle cx="48" cy="142" r="3" fill="#d4a64a"/>
+        <circle cx="16" cy="90" r="4.2" fill="#fffdf8" stroke="#d9b46e" stroke-width="0.8"/>
+      </g>
+
+      <!-- Scalloped Section Wave Divider (points up with fillColor) -->
+      <path id="sym-scallop-path" d="M0,72 L0,36 C36,36 42,10 72,10 C102,10 108,36 144,36 C180,36 186,10 216,10 C246,10 252,36 288,36 C324,36 330,10 360,10 C390,10 396,36 432,36 C468,36 474,10 504,10 C534,10 540,36 576,36 C612,36 618,10 648,10 C678,10 684,36 720,36 C756,36 762,10 792,10 C822,10 828,36 864,36 C900,36 906,10 936,10 C966,10 972,36 1008,36 C1044,36 1050,10 1080,10 C1110,10 1116,36 1152,36 C1188,36 1194,10 1224,10 C1254,10 1260,36 1296,36 C1332,36 1338,10 1368,10 C1398,10 1404,36 1440,36 L1440,72 Z"/>
+
+      <!-- Rose Petal SVG -->
+      <path id="sym-petal" d="M14,2 C22,5 26,15 21,25 C16,33 5,32 2,22 C0,14 5,5 14,2 Z"/>
+
+      <!-- Ornate Golden Diamond-Floral Couple Frame -->
+      <g id="sym-diamond-frame">
+        <rect x="34" y="34" width="212" height="212" rx="18" transform="rotate(45 140 140)" fill="none" stroke="url(#gold-foil)" stroke-width="2.2"/>
+        <rect x="44" y="44" width="192" height="192" rx="14" transform="rotate(45 140 140)" fill="none" stroke="url(#gold-foil)" stroke-width="0.9" opacity="0.7"/>
+        <circle cx="140" cy="140" r="102" fill="none" stroke="url(#gold-foil)" stroke-width="2.4"/>
+        <circle cx="140" cy="140" r="110" fill="none" stroke="url(#gold-foil)" stroke-width="1" stroke-dasharray="4 4"/>
+        <!-- Cardinal Diamond Tips -->
+        <polygon points="140,8 148,22 140,32 132,22" fill="url(#gold-foil)"/>
+        <polygon points="140,272 148,258 140,248 132,258" fill="url(#gold-foil)"/>
+        <polygon points="8,140 22,132 32,140 22,148" fill="url(#gold-foil)"/>
+        <polygon points="272,140 258,132 248,140 258,148" fill="url(#gold-foil)"/>
+        <!-- Blush Rosebuds at top/bottom cardinals -->
+        <circle cx="140" cy="36" r="8" fill="#f3c5cc" stroke="#cfa04c" stroke-width="1.2"/>
+        <circle cx="140" cy="36" r="3" fill="#8c1d3a"/>
+        <circle cx="140" cy="244" r="8" fill="#f3c5cc" stroke="#cfa04c" stroke-width="1.2"/>
+        <circle cx="140" cy="244" r="3" fill="#8c1d3a"/>
+      </g>
+    </defs>
+  </svg>
+
+  <!-- Floating Ambient Rose Petals Layer -->
+  <div id="petal-field" class="im-petal-field" aria-hidden="true"></div>
+
+  <!-- Toast Status Message -->
+  <div id="toast" class="im-toast" role="status" aria-live="polite" hidden></div>
+
+  <!-- =========================================================================
+       SECTION 0: EMBOSSED WAX-SEAL ENVELOPE OPENER (COVER STAGE)
+       ========================================================================= -->
+  <section id="cover-stage" class="im-cover-video" aria-label="Royal Wedding Envelope Invitation">
+    <div class="im-cover-video__ambient" aria-hidden="true"></div>
+
+    <!-- Reference-Matched 9:16 Portrait Embossed Envelope + 4-Flap 3D Lotus Unsealing -->
+    <div class="im-cover-video__frame">
+      <img class="im-cover-video__poster" src="assets/art/cover-poster-2.jpg" alt="Embossed ivory wedding invitation envelope sealed with crimson Lord Ganesha wax crest">
+
+      <!-- Subtle Living Golden Glow Under Ganesha Wax Seal -->
+      <div class="im-env-seal-glow" aria-hidden="true"></div>
+
+      <!-- Optional Personalized Guest Pill (only revealed if ?to=Name URL query is used) -->
+      <p id="cover-guest-greeting" class="im-cover-video__guest" hidden></p>
+
+      <!-- Full-Frame Invisible Hit Button Over Engraved "tap to reveal" & Ganesha Crest -->
+      <button id="cover-reveal-btn" class="im-cover-video__play-btn" type="button" aria-label="Tap anywhere on envelope to unseal Ganesha wax crest and reveal invitation"></button>
+
+      <!-- 4-Flap Photo-Cut 3D Unsealing Assembly (Aligned 1:1 to 720x1280 Poster Grid) -->
+      <div class="im-env-anim" aria-hidden="true">
+        <!-- Illuminated Inner Sanctuary Revealed Behind All 4 Flaps -->
+        <div class="im-env-sanctuary">
+          <div class="im-env-sanctuary__glow"></div>
+          <div class="im-env-sanctuary__card">
+            <svg class="im-env-card__ganesha" viewBox="0 0 120 110" width="46" height="42"><use href="#sym-ganesha"/></svg>
+            <span class="im-env-card__kicker" data-field="sacredHeader">Shri Ganeshaya Namah</span>
+            <strong class="im-env-card__names">Madhuri <span>&amp;</span> Sachin</strong>
+            <span class="im-env-card__date">Saturday, 19 December 2026</span>
+          </div>
+        </div>
+
+        <!-- Flap Left (Embossed Vertical Rose Panel) -->
+        <div class="im-env-flap im-env-flap--left">
+          <img class="im-env-flap__img" src="assets/art/cover2-flap-left.webp" alt="" decoding="sync">
+        </div>
+
+        <!-- Flap Right (Embossed Vertical Rose Panel) -->
+        <div class="im-env-flap im-env-flap--right">
+          <img class="im-env-flap__img" src="assets/art/cover2-flap-right.webp" alt="" decoding="sync">
+        </div>
+
+        <!-- Flap Bottom ("शुभ विवाह" + Ganesha Shloka + Embossed Roses) -->
+        <div class="im-env-flap im-env-flap--bottom">
+          <img class="im-env-flap__img" src="assets/art/cover2-flap-bottom.webp" alt="" decoding="sync">
+        </div>
+
+        <!-- Flap Top ("tap to reveal" + Carries Sculpted Burgundy Ganesha Wax Seal) -->
+        <div class="im-env-flap im-env-flap--top">
+          <img class="im-env-flap__img" src="assets/art/cover2-flap-top.webp" alt="" decoding="sync">
+          <img class="im-env-flap__img im-env-flap__seal" src="assets/art/cover2-seal.webp" alt="" decoding="sync">
+        </div>
+      </div>
+
+      <!-- Rising Golden Bokeh Sparks from Ganesha Wax Seal -->
+      <div id="cover-sparks" class="im-cover-sparks" aria-hidden="true"></div>
+    </div>
+
+    <!-- Soft Champagne-Sunlight Post-Open Light Bloom -->
+    <div class="im-env-lightwash" aria-hidden="true">
+      <div class="im-env-bloom"></div>
+    </div>
+
+    <!-- Discreet Skip Pill Shown Mid-Reveal -->
+    <button id="cover-skip-btn" class="im-cover-video__skip" type="button" hidden aria-label="Skip opening envelope animation">
+      Skip animation ›
+    </button>
+  </section>
+
+  <!-- =========================================================================
+       MAIN CONTINUOUS STORYBOOK INVITATION
+       ========================================================================= -->
+  <main id="invitation-main" class="invitation-website-main" tabindex="-1">
+
+    <!-- =====================================================================
+         SECTION 1: STICKY 3D PALACE ARCH HERO
+         ===================================================================== -->
+    <section id="hero" class="im-hero-palace im-hero-palace--sticky im-hero-palace--zoom im-hero-palace--sway" data-scroll-next-section-root>
+      <div class="im-hero-palace__bg" aria-hidden="true"></div>
+
+      <!-- Swaying Brass Hanging Lanterns (Top Left & Right) -->
+      <svg class="im-hero-lantern im-hero-lantern--left" viewBox="0 0 92 210" aria-hidden="true">
+        <use href="#sym-lantern"/>
+      </svg>
+      <svg class="im-hero-lantern im-hero-lantern--right" viewBox="0 0 92 210" aria-hidden="true">
+        <use href="#sym-lantern"/>
+      </svg>
+
+      <!-- Top Corner Blush Floral Clusters + Gliding Doves -->
+      <div class="im-hero-palace__birds" aria-hidden="true">
+        <svg class="im-hero-floral-top im-hero-floral-top--left" viewBox="0 0 180 180">
+          <use href="#sym-blush-floral"/>
+        </svg>
+        <svg class="im-hero-floral-top im-hero-floral-top--right" viewBox="0 0 180 180">
+          <use href="#sym-blush-floral"/>
+        </svg>
+
+        <span class="im-hero-palace__bird" style="top:18%;width:28px;animation-duration:24s;animation-delay:-4s">
+          <svg viewBox="0 0 40 24"><path d="M2 14 Q11 2 20 12 Q29 2 38 14 Q28 11 20 16 Q12 11 2 14 Z" fill="currentColor"/></svg>
+        </span>
+        <span class="im-hero-palace__bird im-hero-palace__bird--reverse" style="top:26%;width:22px;animation-duration:29s;animation-delay:-14s">
+          <svg viewBox="0 0 40 24"><path d="M2 14 Q11 2 20 12 Q29 2 38 14 Q28 11 20 16 Q12 11 2 14 Z" fill="currentColor"/></svg>
+        </span>
+        <span class="im-hero-palace__bird" style="top:13%;width:18px;animation-duration:32s;animation-delay:-20s">
+          <svg viewBox="0 0 40 24"><path d="M2 14 Q11 2 20 12 Q29 2 38 14 Q28 11 20 16 Q12 11 2 14 Z" fill="currentColor"/></svg>
+        </span>
+      </div>
+
+      <!-- Hero Courtyard Falling Botanical Leaves -->
+      <div id="hero-leaves" class="im-hero-palace__leaves" aria-hidden="true"></div>
+
+      <!-- 3D Depth Stage -->
+      <div class="im-hero-palace__stage">
+        <div class="im-hero-palace__layer im-hero-palace__layer--arch" data-depth="1">
+          <div class="im-hero-palace__details">
+            <div class="im-hero-palace__crest" aria-hidden="true">
+              <svg viewBox="0 0 120 110" width="54" height="50">
+                <use href="#sym-ganesha"/>
+              </svg>
+            </div>
+
+            <p class="im-hero-palace__eyebrow">Shri Ganeshaya Namah</p>
+
+            <div id="hero-personal-banner" class="im-hero-palace__personal" hidden>
+              <span>With Warmest Regards to</span>
+              <strong id="hero-personal-name"></strong>
+            </div>
+
+            <p class="im-hero-palace__kicker">You Are Cordially Invited to the Wedding of</p>
+
+            <h1 class="im-hero-palace__names" aria-label="Madhuri and Sachin">
+              <span class="im-hero-palace__name" data-field="bride">Madhuri</span>
+              <span class="im-hero-palace__ampersand">&amp;</span>
+              <span class="im-hero-palace__name" data-field="groom">Sachin</span>
+            </h1>
+
+            <div class="im-hero-palace__divider" aria-hidden="true"><span>✦</span></div>
+
+            <p class="im-hero-palace__date">
+              Saturday, 19 December 2026 &nbsp;•&nbsp; Goraj Muhurat
+            </p>
+            <p class="im-hero-palace__tagline">Together Begins Forever</p>
+          </div>
+        </div>
+
+        <!-- Bottom Corner Swaying Florals -->
+        <div class="im-hero-palace__layer im-hero-palace__layer--flowers" data-depth="2.4">
+          <div class="im-hero-palace__flower im-hero-palace__flower--left">
+            <svg viewBox="0 0 180 180" aria-hidden="true">
+              <use href="#sym-blush-floral"/>
+            </svg>
+          </div>
+          <div class="im-hero-palace__flower im-hero-palace__flower--right is-mirrored">
+            <svg viewBox="0 0 180 180" aria-hidden="true">
+              <use href="#sym-blush-floral"/>
+            </svg>
+          </div>
+        </div>
+      </div>
+
+      <button class="im-hero-palace__scroll" type="button" data-scroll-next-section aria-label="Scroll down to invitation wording">
+        <span>Scroll</span>
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <polyline points="6 9 12 15 18 9"/>
+        </svg>
+      </button>
+    </section>
+
+    <!-- =====================================================================
+         SECTION 2: UNROLLING ROYAL PARCHMENT SCROLL (SACRED & FAMILY WORDING)
+         ===================================================================== -->
+    <section id="invitation" class="im-wording im-wording--framed">
+      <div class="im-wave-divider im-wave-divider--top im-wave-divider--ivory" aria-hidden="true">
+        <svg viewBox="0 0 1440 72" preserveAspectRatio="none"><use href="#sym-scallop-path"/></svg>
+      </div>
+
+      <div class="im-wording__scroll">
+        <div class="im-wording__wrap" data-animate="unroll">
+          <!-- Carved Walnut & Brass Top Roller -->
+          <div class="im-wording__top-roller" aria-hidden="true">
+            <span class="im-scroll-knob im-scroll-knob--left"></span>
+            <span class="im-scroll-bar"></span>
+            <span class="im-scroll-knob im-scroll-knob--right"></span>
+          </div>
+
+          <div class="im-wording__paper">
+            <div class="im-wording__inner">
+              <div class="im-wording__icon" aria-hidden="true">
+                <svg viewBox="0 0 120 110" width="56" height="52">
+                  <use href="#sym-ganesha"/>
+                </svg>
+              </div>
+
+              <p class="im-wording__shloka">
+                वक्रतुण्ड महाकाय सूर्यकोटि समप्रभ ।<br>
+                निर्विघ्नं कुरु मे देव सर्वकार्येषु सर्वदा ॥
+              </p>
+
+              <p class="im-wording__prefix">With the divine blessings of Lord Ganesha &amp; elders</p>
+
+              <p class="im-wording__parents">
+                <strong>Shri Devidas Gotiram Rathod</strong> &amp; <strong>Shri Shantilal Morsing Naik</strong>
+              </p>
+
+              <p class="im-wording__request">
+                cordially solicit your gracious presence and blessings on the auspicious occasion of the wedding ceremony of
+              </p>
+
+              <h2 class="im-wording__names">
+                <span class="im-wording__name im-gilded im-gilded--dark" data-field="bride">Madhuri</span>
+                <span class="im-wording__lineage">Daughter of Shri Devidas Gotiram Rathod</span>
+                <span class="im-wording__connector">&amp;</span>
+                <span class="im-wording__name im-gilded im-gilded--dark" data-field="groom">Sachin</span>
+                <span class="im-wording__lineage">Eldest Son of Shri Shantilal Morsing Naik</span>
+              </h2>
+
+              <p class="im-wording__subdate">Saturday, 19 December 2026 &nbsp;•&nbsp; Goraj Muhurat</p>
+
+              <div class="im-hashtag is-pill">
+                <p class="im-hashtag__tag" data-field="hashtag">#SachinKiMadhuri</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Animated Bottom Unrolling Roller -->
+          <div class="im-wording__roller" aria-hidden="true">
+            <span class="im-scroll-knob im-scroll-knob--left"></span>
+            <span class="im-scroll-bar"></span>
+            <span class="im-scroll-knob im-scroll-knob--right"></span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         SECTION 3: MEET THE COUPLE (ORNATE PORTRAIT SHOWCASE)
+         ===================================================================== -->
+    <section id="couple" class="im-couple-profile">
+      <div class="im-couple-profile__inner">
+        <!-- Corner Florals -->
+        <svg class="im-couple-corner im-couple-corner--tl" viewBox="0 0 180 180" aria-hidden="true"><use href="#sym-blush-floral"/></svg>
+        <svg class="im-couple-corner im-couple-corner--tr" viewBox="0 0 180 180" aria-hidden="true"><use href="#sym-blush-floral"/></svg>
+        <svg class="im-couple-corner im-couple-corner--bl" viewBox="0 0 180 180" aria-hidden="true"><use href="#sym-blush-floral"/></svg>
+        <svg class="im-couple-corner im-couple-corner--br" viewBox="0 0 180 180" aria-hidden="true"><use href="#sym-blush-floral"/></svg>
+
+        <header class="im-couple-profile__heading" data-reveal>
+          <svg class="im-couple-lantern im-couple-lantern--left" viewBox="0 0 92 210" aria-hidden="true"><use href="#sym-lantern"/></svg>
+          <svg class="im-couple-lantern im-couple-lantern--right" viewBox="0 0 92 210" aria-hidden="true"><use href="#sym-lantern"/></svg>
+
+          <p class="im-couple-profile__eyebrow im-gilded im-gilded--dark">Heart &amp; Soul</p>
+          <h2 class="im-couple-profile__title">Meet The Couple</h2>
+          <div class="im-couple-profile__title-rule" aria-hidden="true"></div>
+          <p class="im-couple-profile__subtitle">
+            Two families, two journeys, and one sacred promise — Together Begins Forever.
+          </p>
+        </header>
+
+        <div class="im-couple-profile__grid">
+          <!-- Bride Card -->
+          <article class="im-couple-profile__card" data-reveal="left">
+            <div class="im-couple-profile__photo-wrap">
+              <span class="im-couple-profile__photo-glow" aria-hidden="true"></span>
+              <div class="im-couple-profile__sparkles" aria-hidden="true"></div>
+              <div class="im-couple-profile__photo-frame" data-animate="clip-circle">
+                <img id="portrait-bride" class="im-couple-profile__photo" src="assets/art/couple-bride.jpg" alt="Portrait illustration of bride Madhuri">
+              </div>
+              <svg class="im-couple-profile__ornate-ring" viewBox="0 0 280 280" aria-hidden="true">
+                <use href="#sym-diamond-frame"/>
+              </svg>
+            </div>
+            <p class="im-couple-profile__label">The Bride</p>
+            <h3 class="im-couple-profile__name im-gilded im-gilded--dark">Madhuri</h3>
+            <div class="im-couple-profile__parent-info-box">
+              <p class="im-couple-profile__parent-info">Daughter of</p>
+              <p class="im-couple-profile__parent-info"><strong>Shri Devidas Gotiram Rathod</strong></p>
+            </div>
+          </article>
+
+          <!-- Center Royal Crest Divider -->
+          <div class="im-couple-profile__connector" aria-hidden="true">
+            <span class="im-couple-profile__rule im-couple-profile__rule--vertical"></span>
+            <span class="im-couple-profile__connector-heart">
+              <svg viewBox="0 0 24 24" width="27" height="27">
+                <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z" fill="currentColor" stroke="#c9a55d" stroke-width="0.7"/>
+              </svg>
+            </span>
+            <span class="im-couple-profile__rule im-couple-profile__rule--vertical"></span>
+          </div>
+
+          <!-- Groom Card -->
+          <article class="im-couple-profile__card" data-reveal="right">
+            <div class="im-couple-profile__photo-wrap im-couple-profile__photo-wrap--delayed">
+              <span class="im-couple-profile__photo-glow" aria-hidden="true"></span>
+              <div class="im-couple-profile__sparkles" aria-hidden="true"></div>
+              <div class="im-couple-profile__photo-frame im-couple-profile__photo-frame--delayed" data-animate="clip-circle">
+                <img id="portrait-groom" class="im-couple-profile__photo" src="assets/art/couple-groom.jpg" alt="Portrait illustration of groom Sachin">
+              </div>
+              <svg class="im-couple-profile__ornate-ring" viewBox="0 0 280 280" aria-hidden="true">
+                <use href="#sym-diamond-frame"/>
+              </svg>
+            </div>
+            <p class="im-couple-profile__label">The Groom</p>
+            <h3 class="im-couple-profile__name im-gilded im-gilded--dark">Sachin</h3>
+            <div class="im-couple-profile__parent-info-box">
+              <p class="im-couple-profile__parent-info">Eldest Son of</p>
+              <p class="im-couple-profile__parent-info"><strong>Shri Shantilal Morsing Naik</strong></p>
+            </div>
+          </article>
+        </div>
+      </div>
+
+      <div class="im-wave-divider im-wave-divider--bottom im-wave-divider--maroon" aria-hidden="true">
+        <svg viewBox="0 0 1440 72" preserveAspectRatio="none"><use href="#sym-scallop-path"/></svg>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         SECTION 4: "SAVE THE DATE" PULL-TASSEL DOORS & CONFETTI COUNTDOWN
+         ===================================================================== -->
+    <section id="countdown" class="im-door-countdown im-band-maroon">
+      <div class="im-door-countdown__sparkles" aria-hidden="true"></div>
+
+      <div class="im-door-countdown__inner">
+        <header class="im-door-countdown__heading" data-reveal>
+          <p class="im-door-countdown__eyebrow im-gilded">Save The Date</p>
+          <h2 class="im-door-countdown__title">The Sacred Union</h2>
+          <div class="im-door-countdown__title-rule" aria-hidden="true"></div>
+          <p class="im-door-countdown__subtitle">
+            Pull down the golden tassel — or tap gently — to reveal the auspicious wedding date &amp; live countdown.
+          </p>
+        </header>
+
+        <div class="im-door-card__wrap">
+          <div id="door-card" class="im-door-card__card" role="button" tabindex="0" aria-expanded="false" aria-label="Pull down tassel or click to open Save The Date doors">
+            <!-- Revealed Countdown Sanctuary -->
+            <div class="im-door-card__content">
+              <p class="im-door-card__reveal-label">Auspicious Muhurat</p>
+              <h3 class="im-door-card__date im-gilded">19 December 2026</h3>
+              <p class="im-door-card__time">Saturday &nbsp;•&nbsp; Goraj Muhurat</p>
+
+              <div class="im-door-countdown__grid" data-countdown="2026-12-19T00:00:00+05:30" aria-live="off">
+                <div class="im-door-countdown__unit">
+                  <div class="im-door-countdown__circle" data-countdown-pulse>
+                    <span class="im-door-countdown__number" data-countdown-days>00</span>
+                    <span class="im-door-countdown__unit-label">Days</span>
+                  </div>
+                </div>
+                <div class="im-door-countdown__unit">
+                  <div class="im-door-countdown__circle" data-countdown-pulse>
+                    <span class="im-door-countdown__number" data-countdown-hours>00</span>
+                    <span class="im-door-countdown__unit-label">Hours</span>
+                  </div>
+                </div>
+                <div class="im-door-countdown__unit">
+                  <div class="im-door-countdown__circle" data-countdown-pulse>
+                    <span class="im-door-countdown__number" data-countdown-mins>00</span>
+                    <span class="im-door-countdown__unit-label">Mins</span>
+                  </div>
+                </div>
+                <div class="im-door-countdown__unit">
+                  <div class="im-door-countdown__circle" data-countdown-pulse>
+                    <span class="im-door-countdown__number" data-countdown-secs>00</span>
+                    <span class="im-door-countdown__unit-label">Secs</span>
+                  </div>
+                </div>
+              </div>
+              <p id="countdown-status-note" class="im-door-card__status-note" hidden></p>
+            </div>
+
+            <!-- Ivory Gold-Trimmed Split Doors -->
+            <div class="im-door-card__door im-door-card__door--left" aria-hidden="true"></div>
+            <div class="im-door-card__door im-door-card__door--right" aria-hidden="true"></div>
+
+            <!-- Interactive Pull-Down Gold Ring & Silk Tassel -->
+            <div class="im-door-card__pull" aria-hidden="true">
+              <div class="im-door-card__pull-string"></div>
+              <div class="im-door-card__pull-swing">
+                <div class="im-door-card__pull-ring" data-door-pull-handle>
+                  <span class="im-door-card__pull-ring-inner"></span>
+                  <span class="im-door-card__pull-dot"></span>
+                  <span class="im-door-card__pull-label">Pull</span>
+                </div>
+                <div class="im-door-card__pull-tassel">
+                  <span></span><span></span><span></span><span></span><span></span>
+                </div>
+                <span class="im-door-card__pull-hint-text">Pull Down or Tap</span>
+                <span class="im-door-card__pull-arrow">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
+                </span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="im-wave-divider im-wave-divider--bottom im-wave-divider--ivory" aria-hidden="true">
+        <svg viewBox="0 0 1440 72" preserveAspectRatio="none"><use href="#sym-scallop-path"/></svg>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         SECTION 5: FAIRY-LIT SCROLL-DRIVEN POLAROID MEMORY STACK
+         ===================================================================== -->
+    <section id="gallery" class="im-gallery-stack">
+      <div id="gallery-stack-track" class="im-gallery-stack__track" data-stack-track>
+        <div class="im-gallery-stack__sticky">
+          <!-- Draped Chasing Warm Fairy Lights -->
+          <div class="im-gallery-stack__lamps" aria-hidden="true">
+            <svg class="im-gallery-stack__wires" viewBox="0 0 1440 160" preserveAspectRatio="none">
+              <path d="M-20,6 Q360,118 720,24 Q1080,118 1460,6" fill="none" stroke="#47281e" stroke-width="2" opacity="0.72"/>
+              <path d="M-20,24 Q420,96 720,42 Q1020,96 1460,24" fill="none" stroke="#6d4732" stroke-width="1.2" opacity="0.45"/>
+            </svg>
+            <div id="fairy-lamps-row" class="im-gallery-stack__lamps-row"></div>
+          </div>
+
+          <header class="im-gallery-stack__heading" data-reveal>
+            <p class="im-gallery-coverflow__eyebrow im-gilded im-gilded--dark">Illustrated Moments</p>
+            <h2 class="im-gallery-coverflow__title">Golden Memories</h2>
+            <div class="im-gallery-coverflow__title-rule" aria-hidden="true"></div>
+            <p class="im-gallery-coverflow__subtitle">A glimpse into the colors, traditions &amp; joy awaiting us</p>
+          </header>
+
+          <div id="gallery-stage" class="im-gallery-stack__stage im-gallery-coverflow__stage"></div>
+
+          <div class="im-gallery-stack__progress">
+            <div class="im-gallery-stack__controls">
+              <button id="stack-prev-btn" class="im-gallery-stack__step-btn" type="button" aria-label="Previous memory card">‹</button>
+              <span id="stack-counter" class="im-gallery-stack__counter">01 / 06</span>
+              <button id="stack-next-btn" class="im-gallery-stack__step-btn" type="button" aria-label="Next memory card">›</button>
+            </div>
+            <span class="im-gallery-stack__hint">Scroll or use arrows &nbsp;•&nbsp; Tap photo to zoom <span class="im-gallery-stack__hint-arrow">↓</span></span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Fullscreen Swipeable Memory Lightbox -->
+    <div id="gallery-lightbox" class="im-gallery-coverflow__lightbox" role="dialog" aria-modal="true" aria-label="Memory Gallery Lightbox">
+      <button id="lightbox-close" class="im-gallery-coverflow__lightbox-close" type="button" aria-label="Close gallery viewer">×</button>
+      <button id="lightbox-prev" class="im-gallery-coverflow__lightbox-nav im-gallery-coverflow__lightbox-nav--prev" type="button" aria-label="Previous photo">‹</button>
+      <div id="lightbox-viewport" class="im-gallery-coverflow__lightbox-viewport">
+        <div id="lightbox-track" class="im-gallery-coverflow__lightbox-track"></div>
+      </div>
+      <button id="lightbox-next" class="im-gallery-coverflow__lightbox-nav im-gallery-coverflow__lightbox-nav--next" type="button" aria-label="Next photo">›</button>
+      <p id="lightbox-counter" class="im-gallery-coverflow__lightbox-counter">1 / 6</p>
+    </div>
+
+    <!-- =====================================================================
+         SECTION 6: INTERACTIVE 3D PAGE-FLIP WEDDING FUNCTIONS BOOK
+         ===================================================================== -->
+    <section id="events" class="im-flipcal" data-flipcal>
+      <div class="im-flipcal__sticky">
+        <div class="im-flipcal__stage">
+          <div class="im-flipcal__calendar">
+            <div class="im-flipcal__board" aria-hidden="true"></div>
+            <div class="im-flipcal__thickness" aria-hidden="true"></div>
+            <div id="flipcal-book" class="im-flipcal__pages" data-flipcal-book></div>
+          </div>
+        </div>
+
+        <div class="im-flipcal__progress">
+          <button type="button" class="im-flipcal__nav" data-flipcal-prev aria-label="Previous wedding function">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg>
+          </button>
+          <span class="im-flipcal__counter" data-flipcal-counter>Cover</span>
+          <button type="button" class="im-flipcal__nav" data-flipcal-next aria-label="Next wedding function">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>
+          </button>
+        </div>
+      </div>
+
+      <div class="im-wave-divider im-wave-divider--bottom im-wave-divider--maroon" aria-hidden="true">
+        <svg viewBox="0 0 1440 72" preserveAspectRatio="none"><use href="#sym-scallop-path"/></svg>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         SECTION 7: VENUE PANORAMA, GLASSMORPHIC RSVP & INTERACTIVE BADLAPUR MAP
+         ===================================================================== -->
+    <section id="venues" class="im-guest-rsvp im-band-maroon">
+      <div class="im-guest-rsvp__container">
+        <header class="im-guest-rsvp__heading" data-reveal>
+          <p class="im-guest-rsvp__eyebrow im-gilded">Celebration Locations</p>
+          <h2 class="im-guest-rsvp__title">Venue &amp; Directions</h2>
+          <div class="im-guest-rsvp__rule" aria-hidden="true"></div>
+          <p class="im-guest-rsvp__subtitle">
+            Find both celebration venues in Badlapur East.
+          </p>
+        </header>
+
+        <!-- Panoramic Venue Artwork Anchored Behind Grid -->
+        <div class="im-guest-rsvp__stage">
+          <div class="im-guest-rsvp__panorama" data-animate="zoom-loop" aria-hidden="true">
+            <img src="assets/art/venue-panorama.jpg" alt="">
+          </div>
+
+          <div class="im-guest-rsvp__grid">
+            <!-- Live Interactive Badlapur East Leaflet Map + Venue Selector -->
+            <div class="im-guest-rsvp__card im-guest-rsvp__map-card">
+              <div class="im-guest-rsvp__map-top">
+                <div>
+                  <span class="im-guest-rsvp__card-tag">Interactive Map</span>
+                  <h3>Celebration Venues</h3>
+                </div>
+                <div class="im-guest-rsvp__map-pills">
+                  <button type="button" class="im-map-focus-btn is-active" data-focus-venue="wedding">S.L. Lawns</button>
+                  <button type="button" class="im-map-focus-btn" data-focus-venue="haldi">Shreeji Landmark</button>
+                </div>
+              </div>
+
+              <div id="venue-map" class="im-guest-rsvp__map-canvas" role="region" aria-label="Interactive map of wedding venues in Badlapur East"></div>
+
+              <div class="im-guest-rsvp__venue-details">
+                <div class="im-venue-detail-item">
+                  <strong>Wedding &amp; Reception Venue</strong>
+                  <p>S.L. Lawns, Near Laxmi Market, Chamtoli Bus Stop, Karjat Road, Badlapur East, Thane – 421503.</p>
+                </div>
+                <div class="im-venue-detail-actions">
+                  <a class="im-guest-rsvp__button im-guest-rsvp__button--solid" href="https://www.google.com/maps/search/?api=1&amp;query=SL+Lawns+Badlapur+East" target="_blank" rel="noopener noreferrer">
+                    Open S.L. Lawns in Google Maps
+                  </a>
+                  <a class="im-guest-rsvp__button im-guest-rsvp__button--outline" href="https://www.google.com/maps/search/?api=1&amp;query=Shreeji+Landmark+Ambernath+Road+Badlapur+East" target="_blank" rel="noopener noreferrer">
+                    Haldi Venue Map
+                  </a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="im-wave-divider im-wave-divider--bottom im-wave-divider--ivory" aria-hidden="true">
+        <svg viewBox="0 0 1440 72" preserveAspectRatio="none"><use href="#sym-scallop-path"/></svg>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         SECTION 8: GILDED QUOTE, FIREWORKS & FOOTER MONOGRAM SEAL
+         ===================================================================== -->
+    <section id="blessings" class="im-finale">
+      <canvas id="fireworks-canvas" class="im-fireworks" aria-hidden="true"></canvas>
+
+      <div class="im-wedding-quote">
+        <div class="im-wedding-quote__inner">
+          <p class="im-wedding-quote__text">
+            Your Presence Will Make Our Celebration Even More Special
+          </p>
+          <div class="im-wedding-quote__rule" aria-hidden="true"></div>
+          <p class="im-wedding-quote__sub">
+            We look forward to celebrating this beautiful beginning with you.
+          </p>
+        </div>
+      </div>
+
+      <footer class="im-love-footer">
+        <div class="im-love-footer__floating-hearts" aria-hidden="true"></div>
+
+        <div class="im-love-footer__inner">
+          <div class="im-love-footer__initials-circle" role="img" aria-label="Madhuri and Sachin monogram seal">
+            <span class="im-love-footer__initials-ring" aria-hidden="true"></span>
+            <svg class="im-love-footer__initials-ornament" viewBox="0 0 280 280" aria-hidden="true">
+              <use href="#sym-diamond-frame"/>
+            </svg>
+            <span class="im-love-footer__initials-text im-gilded">M &amp; S</span>
+          </div>
+
+          <p class="im-love-footer__thank-you">With love &amp; warmest regards</p>
+          <h2 class="im-love-footer__names">Madhuri &amp; Sachin</h2>
+
+          <div class="im-love-footer__floral-divider" aria-hidden="true">
+            <span class="im-love-footer__floral-line im-love-footer__floral-line--start"></span>
+            <span class="im-love-footer__floral-glyph">✦</span>
+            <span class="im-love-footer__floral-glyph im-love-footer__floral-glyph--flower">❦</span>
+            <span class="im-love-footer__floral-glyph">✦</span>
+            <span class="im-love-footer__floral-line im-love-footer__floral-line--end"></span>
+          </div>
+
+          <div class="im-love-footer__event-info">
+            <p class="im-love-footer__event-date">Saturday, 19 December 2026 &nbsp;•&nbsp; Goraj Muhurat</p>
+            <p class="im-love-footer__event-venue">Badlapur East, Thane – 421503</p>
+          </div>
+
+          <div class="im-love-footer__utility-links">
+            <button id="footer-replay-cover" type="button">Replay Envelope Opening</button>
+            <span aria-hidden="true">·</span>
+            <a href="#events">Wedding Functions</a>
+            <span aria-hidden="true">·</span>
+            <a href="#venues">Venue Directions</a>
+          </div>
+        </div>
+      </footer>
+    </section>
+  </main>
+
+  <!-- Compact Bottom-Left Quick Jump Pill (Visible After Scrolling Past Hero) -->
+  <nav id="quick-nav" class="im-quick-nav" aria-label="Quick section shortcuts">
+    <a href="#events">Functions</a>
+    <span aria-hidden="true">·</span>
+    <a href="#venues">Venue</a>
+    <span aria-hidden="true">·</span>
+    <a href="#venue-map">Map</a>
+  </nav>
+
+  <!-- =========================================================================
+       FLOATING MORPHING MUSIC TOGGLE + SOUNDTRACK SWAP DRAWER
+       ========================================================================= -->
+  <div id="music-toggle" class="im-music-toggle">
+    <audio id="bg-audio" class="im-music-toggle__audio" loop preload="metadata"></audio>
+
+    <div id="music-drawer" class="im-music-drawer" role="dialog" aria-label="Background song settings" hidden>
+      <div class="im-music-drawer__head">
+        <div>
+          <span class="im-music-drawer__eyebrow">Wedding Soundtrack</span>
+          <strong id="music-track-title" class="im-music-drawer__title">Wedding Melody</strong>
+          <span id="music-track-sub" class="im-music-drawer__sub">Romantic Instrumental</span>
+        </div>
+        <button id="music-drawer-close" class="im-music-drawer__close" type="button" aria-label="Close music drawer">×</button>
+      </div>
+      <p id="music-mode-note" class="im-music-drawer__note"></p>
+      <div class="im-music-drawer__actions">
+        <label class="im-music-drawer__file-btn" for="custom-song-input">
+          <span>Preview Any Audio File (.mp3 / .m4a)</span>
+          <input id="custom-song-input" type="file" accept="audio/*" hidden>
+        </label>
+      </div>
+    </div>
+
+    <div class="im-music-toggle__stack">
+      <button id="music-options-btn" type="button" class="im-music-toggle__settings" aria-expanded="false" aria-controls="music-drawer" title="Song info or swap track" aria-label="Song info or preview another audio file">
+        ♪+
+      </button>
+      <button id="music-toggle-btn" type="button" class="im-music-toggle__btn" aria-pressed="false" aria-label="Toggle wedding background music">
+        <span class="im-music-toggle__icon im-music-toggle__icon--note" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M9 18V5l12-2v13"/>
+            <circle cx="6" cy="18" r="3"/>
+            <circle cx="18" cy="16" r="3"/>
+          </svg>
+        </span>
+        <span class="im-music-toggle__icon im-music-toggle__icon--equalizer" aria-hidden="true">
+          <span class="im-music-toggle__bar"></span>
+          <span class="im-music-toggle__bar"></span>
+          <span class="im-music-toggle__bar"></span>
+          <span class="im-music-toggle__bar"></span>
+        </span>
+      </button>
+    </div>
+  </div>
+
+  <!-- Interactive Libraries (StPageFlip, Canvas Confetti, Leaflet) + Clean Local Fallbacks -->
+  <script defer src="https://cdn.jsdelivr.net/npm/page-flip@2.0.7/dist/js/page-flip.browser.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.3/dist/confetti.browser.min.js"></script>
+  <script defer src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+
+  <script src="config.js"></script>
+  <script defer src="app.js"></script>
+</body>
+</html>
