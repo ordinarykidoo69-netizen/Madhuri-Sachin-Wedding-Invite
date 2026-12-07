@@ -400,19 +400,19 @@
     }
 
     function tickParallax() {
-      if (!heroVisible) {
+      if (!heroVisible && window.scrollY > (hero.offsetHeight || window.innerHeight)) {
         rafId = null;
         return;
       }
 
-      currentX += (targetX - currentX) * 0.08;
-      currentY += (targetY - currentY) * 0.08;
+      currentX += (targetX - currentX) * 0.11;
+      currentY += (targetY - currentY) * 0.11;
 
       layers.forEach((layer) => {
         const depth = parseFloat(layer.dataset.depth) || 1;
-        const x = currentX * depth * 10;
-        const y = currentY * depth * 8;
-        layer.style.transform = `translate3d(${x.toFixed(2)}px, ${y.toFixed(2)}px, 0)`;
+        const x = Math.round(currentX * depth * 12 * 2) / 2;
+        const y = Math.round(currentY * depth * 9 * 2) / 2;
+        layer.style.transform = `translate3d(${x}px, ${y}px, 0)`;
       });
 
       if (Math.abs(targetX - currentX) > 0.002 || Math.abs(targetY - currentY) > 0.002) {
@@ -423,15 +423,21 @@
     }
 
     function requestParallaxTick() {
-      if (heroVisible && !rafId) rafId = window.requestAnimationFrame(tickParallax);
+      if (!rafId) rafId = window.requestAnimationFrame(tickParallax);
     }
 
-    hero.addEventListener('pointermove', (e) => {
-      if (e.pointerType !== 'mouse') return;
-      targetX = (e.clientX / window.innerWidth - 0.5) * -1;
-      targetY = (e.clientY / window.innerHeight - 0.5) * -1;
+    hero.addEventListener('mousemove', (e) => {
+      const rect = hero.getBoundingClientRect();
+      targetX = ((e.clientX - rect.left) / Math.max(1, rect.width) - 0.5) * -2;
+      targetY = ((e.clientY - rect.top) / Math.max(1, rect.height) - 0.5) * -2;
       requestParallaxTick();
-    });
+    }, { passive: true });
+
+    hero.addEventListener('mouseleave', () => {
+      targetX = 0;
+      targetY = 0;
+      requestParallaxTick();
+    }, { passive: true });
 
     hero.addEventListener('touchstart', (e) => {
       const touch = e.touches[0];
