@@ -1533,26 +1533,38 @@
 
     if (trackTitle && musicCfg.title) trackTitle.textContent = musicCfg.title;
     if (trackSub && musicCfg.subtitle) trackSub.textContent = musicCfg.subtitle;
-    if (audio && musicCfg.src) audio.src = musicCfg.src;
+    if (audio && musicCfg.src && audio.getAttribute('src') !== musicCfg.src) {
+      audio.src = musicCfg.src;
+    }
 
     let playing = false;
     let audioReady = Boolean(musicCfg.src);
+    let retryTimer = null;
+    let fadeTimer = null;
     let fadeRaf = null;
     let ambientCtx = null;
     let ambientNodes = [];
     let objectUrl = null;
+    let playAttempts = 0;
 
     if (audio) {
+      audio.preload = 'auto';
       audio.addEventListener('error', () => {
-        audioReady = false;
-        if (modeNote) {
-          modeNote.textContent = 'Add "assets/wedding-music.mp3" to play your custom song, or preview a local file below. Playing soft ambient pad now.';
+        // Keep trying up to 2 times if CDN hiccuped; only fall back after retries fail
+        if (playAttempts >= 2) {
+          audioReady = false;
+          if (modeNote) {
+            modeNote.textContent = 'Add "assets/wedding-music.mp3" to play your custom song, or preview a local file below. Playing soft ambient pad now.';
+          }
         }
       });
       audio.addEventListener('canplay', () => {
         audioReady = true;
         if (modeNote) {
           modeNote.textContent = 'Playing configured soundtrack. Swap anytime in config.js or preview another audio file below.';
+        }
+        if (playing && audio.paused) {
+          attemptAudioPlay();
         }
       });
     }
@@ -1561,19 +1573,91 @@
       modeNote.textContent = 'Configured via config.js ("assets/wedding-music.mp3"). Drop your .mp3 file there or preview a file below.';
     }
 
+    function clearFadeTimers() {
+      if (fadeRaf) {
+        window.cancelAnimationFrame(fadeRaf);
+        fadeRaf = null;
+      }
+      if (fadeTimer) {
+        window.clearTimeout(fadeTimer);
+        fadeTimer = null;
+      }
+    }
+
     function fadeVolume(from, to, ms, onDone) {
-      if (fadeRaf) window.cancelAnimationFrame(fadeRaf);
+      clearFadeTimers();
+      if (!audio) return;
       const start = performance.now();
       const step = (now) => {
+        if ((to > 0 && !playing) || (to === 0 && playing)) return;
         const p = Math.min(1, (now - start) / ms);
         audio.volume = from + (to - from) * p;
         if (p < 1) {
           fadeRaf = window.requestAnimationFrame(step);
-        } else if (onDone) {
-          onDone();
+        } else {
+          fadeRaf = null;
+          if (onDone) onDone();
         }
       };
       fadeRaf = window.requestAnimationFrame(step);
+      // Safety floor in case backgrounded/throttled compositor drops rAF frames during heavy animation
+      fadeTimer = window.setTimeout(() => {
+        fadeTimer = null;
+        if ((to > 0 && !playing) || (to === 0 && playing)) return;
+        audio.volume = to;
+        if (onDone) onDone();
+      }, ms + 120);
+    }
+
+    function bindNextInteractionUnlock() {
+      const unlock = () => {
+        if (playing && audio && audio.paused && audioReady) {
+          attemptAudioPlay();
+        }
+      };
+      document.addEventListener('pointerdown', unlock, { once: true, capture: true });
+      document.addEventListener('keydown', unlock, { once: true, capture: true });
+    }
+
+    function attemptAudioPlay() {
+      if (!audio || !audioReady || !playing) return;
+      audio.muted = false;
+      const startVol = Math.min(0.22, targetVol);
+      if (audio.paused) {
+        audio.volume = startVol;
+      }
+      const p = audio.play();
+      if (p && typeof p.then === 'function') {
+        p.then(() => {
+          playAttempts = 0;
+          stopAmbientPad();
+          if (playing) {
+            fadeVolume(audio.volume || startVol, targetVol, fadeInMs);
+          } else {
+            audio.pause();
+          }
+        }).catch((err) => {
+          if (!playing) return;
+          if (err && err.name === 'NotAllowedError') {
+            bindNextInteractionUnlock();
+            return;
+          }
+          if (playAttempts < 2) {
+            playAttempts += 1;
+            if (retryTimer) window.clearTimeout(retryTimer);
+            retryTimer = window.setTimeout(() => {
+              if (!playing || !audio.paused) return;
+              if (audio.error) {
+                audio.load();
+              }
+              attemptAudioPlay();
+            }, 350);
+          } else {
+            audioReady = false;
+            startAmbientPad();
+          }
+        });
+      }
     }
 
     function startAmbientPad() {
@@ -1616,14 +1700,20 @@
 
     const controller = {
       play() {
-        if (playing) return;
+        if (playing && (!audio || !audio.paused)) return;
         playing = true;
+        playAttempts = 0;
+        if (retryTimer) {
+          window.clearTimeout(retryTimer);
+          retryTimer = null;
+        }
         syncUI();
-        if (audio && audioReady) {
-          audio.volume = 0;
-          audio.play()
-            .then(() => fadeVolume(0, targetVol, fadeInMs))
-            .catch(() => startAmbientPad());
+        if (audio && musicCfg.src) {
+          if (audio.error) {
+            audioReady = true;
+            audio.load();
+          }
+          attemptAudioPlay();
         } else {
           startAmbientPad();
         }
@@ -1631,10 +1721,16 @@
       pause() {
         if (!playing) return;
         playing = false;
+        if (retryTimer) {
+          window.clearTimeout(retryTimer);
+          retryTimer = null;
+        }
         syncUI();
         stopAmbientPad();
         if (audio && !audio.paused) {
-          fadeVolume(audio.volume, 0, musicCfg.fadeOutMs || 800, () => audio.pause());
+          fadeVolume(audio.volume, 0, musicCfg.fadeOutMs || 800, () => {
+            if (!playing) audio.pause();
+          });
         }
       },
       toggle() {
@@ -1679,9 +1775,9 @@
   }
 
   /* --------------------------------------------------------------------------
-     BOOTSTRAP
+     BOOTSTRAP (Initialize cover & audio immediately; wait for deferred libs for map/flipbook)
      -------------------------------------------------------------------------- */
-  document.addEventListener('DOMContentLoaded', () => {
+  function bootstrapInvite() {
     initConfigBindings();
     const musicController = initMusicEngine();
     initPetalField();
@@ -1690,8 +1786,19 @@
     initScrollRevealAndUnroll();
     initDoorCountdownAndConfetti();
     initGalleryStackAndLightbox();
-    initEventFlipCalendar();
-    initLeafletMap();
     initFinaleFireworksAndHearts();
-  });
+
+    const initDeferredFeatures = () => {
+      initEventFlipCalendar();
+      initLeafletMap();
+    };
+
+    if (document.readyState === 'loading') {
+      document.addEventListener('DOMContentLoaded', initDeferredFeatures, { once: true });
+    } else {
+      initDeferredFeatures();
+    }
+  }
+
+  bootstrapInvite();
 })();
