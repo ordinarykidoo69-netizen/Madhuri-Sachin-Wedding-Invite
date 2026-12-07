@@ -42,9 +42,9 @@ window.INVITE_CONFIG = {
   //   2. Update `src`, `title`, and `subtitle`.
   // --------------------------------------------------------------------------
   music: {
-    src: '',
-    title: 'Wedding Melody',
-    subtitle: 'Romantic Instrumental',
+    src: 'assets/wedding-music.mp3',
+    title: 'Wedding Soundtrack',
+    subtitle: 'Madhuri & Sachin Special',
     autoplayOnOpen: true,
     defaultVolume: 0.72,
     fadeInMs: 1400,
